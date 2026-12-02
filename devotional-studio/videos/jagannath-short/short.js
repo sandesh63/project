@@ -76,7 +76,7 @@ const S = [
       ${[...Array(9)].map((_, i) => Wd.ghada(620 + i * 85, 800, .55)).join('')}
       ${Wd.crowd(5, 1000, -300, 2300, .55, t, { hands: .7 })}${Wd.crowd(6, 1110, -300, 2300, .85, t, { hands: .7 })}
       ${gold3D(960, 250, 150, n, prog(t, 5.2, 5.5), 1 + .08 * prog(t, 6.0, 6.2, ease.out) * (1 - prog(t, 6.2, 6.6)))}
-      ${gold3D(960, 310, 46, 'POTS OF WATER', prog(t, 5.9, 6.3))}`,
+      ${gold3D(960, 310, 46, 'GHADE JAL', prog(t, 5.9, 6.3))}`,
       { s: .92, fy: lerp(420, 520, prog(t, 4.95, 7.25)) }); } },
   // 5  7.25–9.55 "के बाद उन्हें बुखार आ जाता है": dripping wet, the fever comes — lids drop, a shiver
   { a: 7.25, b: 9.55, f: (t) => { const f = prog(t, 8.2, 8.9);
@@ -90,7 +90,7 @@ const S = [
     return cam(`${BG('#140806')}${BG('url(#bgTemple)', .6)}${Wd.templeDoors(960, 1000, 1.05, t, c)}
       ${A.nilavilakku(560, 1060, .85, noise(t, 2) * 3)}${A.nilavilakku(1360, 1060, .85, noise(t, 5) * 3)}
       <rect x="-900" y="1000" width="3720" height="1000" fill="#2a140c"/>${Wd.crowd(12, 1180, -300, 2300, .9, t, { hands: .1, dim: .5 })}
-      ${gold3D(960, 200, 120, '15 DAYS', prog(t, 9.6, 10.0), lerp(1.15, 1, prog(t, 9.6, 10.1, ease.out)))}`,
+      ${gold3D(960, 200, 120, '15 DIN', prog(t, 9.6, 10.0), lerp(1.15, 1, prog(t, 9.6, 10.1, ease.out)))}`,
       { s: lerp(.95, 1.05, prog(t, 9.55, 12.45)), fy: lerp(480, 600, prog(t, 9.55, 12.45)) + (t > 11.75 ? noise(t * 20) * 4 * (1 - prog(t, 11.8, 12.1)) : 0) }); } },
   // 7  12.45–14.85 "और उन्हें काढ़ा पिलाया जाता है": the herbal decoction steams on a banana leaf
   { a: 12.45, b: 14.85, f: (t) => cam(`${BG('#1a0a06')}<ellipse cx="960" cy="560" rx="700" ry="560" fill="url(#warmPool)" opacity=".55"/>
@@ -193,11 +193,11 @@ const S = [
       ${Wd.shriMandir(960, 980, .95, t, { lit: 1 })}<rect x="-900" y="980" width="3720" height="1100" fill="#3a2418"/>
       ${[...Array(24)].map((_, i) => Wd.clayDiya(380 + i * 50, 1010 + (i % 2) * 14, .5, t, i)).join('')}
       ${Wd.crowd(25, 1100, -300, 2300, .6, t, { hands: .15, dim: .35 })}${Wd.crowd(26, 1220, -300, 2300, .9, t, { hands: .1, dim: .45 })}`,
-    { s: .8, fy: lerp(380, 600, prog(t, 52.75, 55.75, ease.inOut)) }), title: [53.4, 55.6, 'EVEN TODAY'] },
+    { s: .8, fy: lerp(380, 600, prog(t, 52.75, 55.75, ease.inOut)) }), title: [53.4, 55.6, 'AAJ BHI'] },
   // 26 55.75–58.25 "पंद्रह दिन बीमार रहते हैं": Anasara — doors shut, the kadha offered, lamps burn outside
   { a: 55.75, b: 58.25, f: (t) => cam(`${BG('#140806')}${Wd.templeDoors(960, 900, .95, t, 1)}<rect x="-900" y="900" width="3720" height="1100" fill="#2a140c"/>
       ${Wd.kadhaBowl(960, 1010, .6, t)}${A.nilavilakku(600, 1000, .8, noise(t, 2) * 3)}${A.nilavilakku(1320, 1000, .8, noise(t, 5) * 3)}
-      ${gold3D(960, 160, 110, '15 DAYS', 1)}`,
+      ${gold3D(960, 160, 110, '15 DIN', 1)}`,
     { s: lerp(1.05, .95, prog(t, 55.75, 58.25)), fy: 560 }) },
   // 27 58.25–60.15 "लेकिन उनका रथ": Ratha Yatra — the great chariot rolls through the crowd, camera cranes down
   { a: 58.25, b: 60.15, f: (t) => { const p = prog(t, 58.25, 60.15, ease.inOut);
@@ -222,29 +222,32 @@ const S = [
 ];
 
 const CAPS = [
-  [0.0, 1.4, 'Do you know…'],
-  [1.42, 4.6, 'Lord ★Jagannath★ falls ill every year?'],
-  [5.3, 7.3, 'After a bath with ★108 pots★…'],
-  [7.95, 9.45, 'he catches a ★fever★.'],
-  [9.6, 12.3, 'For ★15 days★ the temple doors stay closed…'],
-  [12.55, 14.8, 'and he is given herbal ★kadha★.'],
-  [15.0, 15.95, '★Why?★', 1.3],
-  [16.15, 19.7, 'In Puri lived a devotee — ★Madhavdas★.'],
-  [20.2, 23.6, 'One day he fell so ill… he could not even rise.'],
-  [24.4, 27.7, 'Then a little ★boy★ came every day to serve him…'],
-  [28.1, 31.0, 'washing his clothes, feeding him.'],
-  [31.2, 34.4, 'One day Madhavdas looked into his ★eyes★…'],
-  [35.36, 37.6, 'It was ★Jagannath★ himself!', 1.15],
-  [38.25, 42.5, '"Prabhu, you could have cured me in a moment."'],
-  [42.92, 44.3, 'The Lord ★smiled★.'],
-  [44.45, 46.7, '"Karma must be lived, Madhav."'],
-  [46.8, 49.25, '"★15 days★ of your illness remain."'],
-  [49.38, 52.3, '"Those 15 days — ★I will take★."'],
-  [52.82, 55.7, 'That is why, even today…'],
-  [55.8, 57.8, 'the Lord is ill for ★15 days★ every year.'],
-  [58.28, 60.1, 'But why does his ★chariot★…'],
-  [60.18, 63.5, 'stop before a Muslim devotee\'s ★tomb★?'],
-  [63.9, 66.5, 'Watch the full story — ★link below★'],
+  [0.0, 1.4, 'Kya aap jaante hain…'],
+  [1.42, 4.6, 'Bhagwan ★Jagannath★ har saal bimaar padte hain?'],
+  [5.3, 7.3, '★108 ghadon★ se snaan ke baad…'],
+  [7.95, 9.45, 'unhe ★bukhaar★ aa jaata hai.'],
+  [9.6, 12.3, '★15 din★ mandir ke darwaaze band rehte hain…'],
+  [12.55, 14.8, 'aur unhe ★kaadha★ pilaaya jaata hai.'],
+  [15.0, 15.95, '★Kyun?★', 1.3],
+  [16.15, 17.7, 'Kehte hain, Puri mein…'],
+  [17.72, 19.7, '★Madhavdas★ naam ke ek bhakt the.'],
+  [20.2, 23.6, 'Ek din woh itne bimaar pade… ki uth bhi nahi paate the.'],
+  [24.4, 27.7, 'Tab ek nanha ★ladka★ roz aakar unki seva karne laga…'],
+  [28.1, 31.0, 'unke kapde dhota, khaana khilaata.'],
+  [31.2, 34.4, 'Ek din Madhavdas ne uski ★aankhein★ dekhin…'],
+  [35.36, 37.6, 'Woh khud ★Jagannath★ the!', 1.15],
+  [38.25, 40.4, '"Prabhu, aap chaahte toh…"'],
+  [40.45, 42.5, '"…meri bimaari pal mein door kar dete."'],
+  [42.92, 44.3, 'Prabhu ★muskuraaye★.'],
+  [44.45, 46.7, '"Karm bhogna padta hai, Madhav."'],
+  [46.8, 49.25, '"Tumhaari bimaari ke ★15 din★ baaki hain."'],
+  [49.38, 52.3, '"Woh 15 din ★main le leta hoon★."'],
+  [52.82, 55.7, 'Isiliye aaj bhi Bhagwan…'],
+  [55.8, 57.8, 'har saal ★15 din★ bimaar rehte hain.'],
+  [58.25, 60.1, 'Lekin unka ★rath★…'],
+  [60.15, 61.8, 'ek Musalmaan bhakt ki ★mazaar★…'],
+  [61.85, 63.5, '…ke saamne kyun rukta hai?'],
+  [63.9, 66.5, 'Poori katha dekhiye — ★link neeche hai★'],
 ];
 
 function wrap(text, max) {
@@ -301,7 +304,7 @@ function frame(t) {
     <rect width="${W}" height="${H}" fill="url(#vignette)"/>
     ${GRAIN ? `<rect x="${-gx}" y="${-gy}" width="${W + 512}" height="${H + 512}" fill="url(#grainPat)" opacity="${SPEC.grain}" style="mix-blend-mode:overlay"/>` : ''}
     <rect y="${SPEC.caption.y - 180}" width="${W}" height="320" fill="url(#cband)"/>
-    ${hook > 0 && !title ? `<g opacity="${hook}"><rect width="${W}" height="330" fill="url(#topBand)"/><text x="${W / 2}" y="${SPEC.safeTop - 20}" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="72" fill="url(#goldV)" style="paint-order:stroke" stroke="#120604" stroke-width="10">GOD FALLS ILL?</text></g>` : ''}
+    ${hook > 0 && !title ? `<g opacity="${hook}"><rect width="${W}" height="330" fill="url(#topBand)"/><text x="${W / 2}" y="${SPEC.safeTop - 20}" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="72" fill="url(#goldV)" style="paint-order:stroke" stroke="#120604" stroke-width="10">BHAGWAN BIMAAR?</text></g>` : ''}
     ${titleSvg}
     ${captionSVG(t)}
     ${arrow ? `<g opacity="${fade(t, arrow[0], arrow[1], .15, .2)}" transform="translate(${W / 2},${1590 + Math.abs(Math.sin(t * 5)) * 22})"><path d="M-34 0 L 0 34 L 34 0" fill="none" stroke="#ffd66b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-34 -36 L 0 -2 L 34 -36" fill="none" stroke="#ffd66b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></g>` : ''}
