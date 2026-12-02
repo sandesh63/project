@@ -47,3 +47,16 @@ Sheets: `style-frames/v2/*.png`. Logo sting: `brand/`.
 - Final: `videos/tulasi-long/tulasi_devi_long_video.mp4` (7:40, voice + SFX, no music, silent logo after Part 1, −14 LUFS).
   It is 172 MB, over GitHub's 100 MB limit, so it is gitignored — re-render from code if needed.
 - Brahma (proper design): `style-frames/brahma.js`, used in the Part 4 Tridev shot.
+
+## Jagannath Short (Anasara + Madhavdas) — `videos/jagannath-short/`
+- Voice: the owner's Hindi voice-over `voice.mp3` (66.5 s); word times `words.json` (Whisper medium).
+- New characters (`chars.js`): Jagannath / Balabhadra / Subhadra temple form (`deity`, fan crown, garlands; eyes open|soft|fever,
+  smile, sweat), Madhavdas (`madhav`, `madhavLying`, `madhavHead`: shikha, grey beard, white urdhva-pundra, tulasi kanthi, white dhoti),
+  the boy (`boy`, `boyHead`: dusky skin, peacock feather, yellow dhoti; `divine` 0..1 turns his eyes into the Lord's), `sevak`.
+  Sheets: `sheets/cast.png`, `sheets/close.png`.
+- Sets (`world.js`): Shri Mandir (rekha deula, Nila Chakra, flag, jagamohana, lion gate, Aruna stambha), Snana Mandap + pots + water,
+  temple doors (closing), kadha bowl, hut interior (pattachitra band, pata painting), Puri lane, ghat, Nandighosha ratha (16 tiers,
+  horses, wheels, ropes), Salbeg's mazar, crowds. Sheets: `sheets/env1-3.png`.
+- Film: `short.js` (29 shots, English captions, hook "GOD FALLS ILL?"). Stills: `node engine/shot-stills.js <dir> "" videos/jagannath-short/short.js`.
+- Render: `node engine/render-video.js videos/jagannath-short/short.js <framesDir> --workers 4` (~0.6 fps on this CPU), then
+  `bash videos/jagannath-short/mux.sh <framesDir>` → `jagannath_short_v1.mp4` (voice only + silent logo, −14 LUFS).
