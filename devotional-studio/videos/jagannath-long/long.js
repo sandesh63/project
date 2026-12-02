@@ -53,6 +53,7 @@ const seated = (P0, x, y, s, o, cloth = 'url(#cotton)') => { const id = 'seat' +
 const staffProp = `<g transform="translate(-70,330)"><rect x="-6" y="-300" width="12" height="900" rx="5" fill="url(#wood)" stroke="#2a1606" stroke-width="2"/><path d="M-10 -300 L 0 -340 L 10 -300Z" fill="#b8b8c0" stroke="#4a4a52"/></g>`;
 const GUARD = { ...K.P.vidyapati, id: 'grd', skin: 'url(#cSkin)', skinL: 'url(#cSkinL)', shade: '#7a4c2c', top: 'bare', moustache: true, lowerCol: 'url(#cotton)', lowerBorder: '#bd201b', mala: null, tilak: 'U' };
 const guardM = (x, y, s, id, sx = 1) => `<g transform="translate(${x},0) scale(${sx},1) translate(${-x},0)">${K.man(x, y, s, GUARD, { pose: 'hold', prop: staffProp, eyes: 'open', id })}</g>`;
+const daita = (x, y, s, id, sx = 1) => `<g transform="translate(${x},0) scale(${sx},1) translate(${-x},0)">${K.man(x, y, s, { ...GUARD, id: 'dta' }, { pose: 'offer', eyes: 'lowered', id })}</g>`;
 const VAIDYA = { ...K.P.carpenter, id: 'vdy', hair: 'shikha', hairCol: '#e8e2d4', top: 'shawl', topCol: 'url(#cotton)', topBorder: '#bd201b', lowerCol: 'url(#cotton)', lowerBorder: '#bd201b', stoop: 0 };
 // the Snana pour on the 16:9 platform: sevaks on a stone dais behind, water arcs onto each crown
 function snanaPour16(t, o = {}) {
@@ -81,12 +82,15 @@ shot(1, 9.4, 13.0, (t, l) => cam(`${BG('url(#bgTemple)')}${mandala(960, 520, 640
   ${(() => { const r = A.rng(31); let o = ''; for (let i = 0; i < 26; i++) { const x = 760 + r() * 400, ph = (t * (.8 + r()) + r()) % 1; o += `<path transform="translate(${x},${300 + ph * 600})" d="M0 -12 C 6 -2 8 4 0 10 C -8 4 -6 -2 0 -12Z" fill="#dff2ff" opacity="${(1 - ph) * .8}"/>`; } return o; })()}`, { s: lerp(1.0, 1.08, prog(l, 9.4, 13)), fy: 480 }));
 shot(1, 13.0, 16.4, (t, l) => { const f = prog(l, 13.3, 14.2); return cam(`${BG('url(#bgTemple)')}${BG('#0c1440', f * .75)}${mandala(960, 520, 600, '#9fb8ff', .35, t, 2)}
   <g transform="translate(${noise(t * 14, 1) * 3 * f},0)">${J.deity(960, 140, .9, { kind: 'jagannath', id: 'c1c', eyes: f > .4 ? 'fever' : 'open', sweat: t, glow: .4, rim: '#bcd6ff' })}</g>`, { s: lerp(1.08, 1.15, prog(l, 13, 16.4)), fy: 480 }); });
-shot(1, 16.4, 30.4, (t, l) => { const c = prog(l, 17.0, 19.2, ease.inOut), days = Math.max(1, Math.min(15, Math.ceil(prog(l, 20.5, 29.5) * 15))), sky = (l - 20) / 0.6;
-  const dayCol = l > 20.5 ? (Math.sin(sky) > 0 ? '#3a78c8' : '#0a0e30') : '#140806';
-  return cam(`${BG(dayCol)}${l > 20.5 ? `<circle cx="${960 + Math.cos(sky) * 900}" cy="${300 - Math.sin(sky) * 200}" r="60" fill="${Math.sin(sky) > 0 ? '#ffe08a' : '#f4f6ff'}"/>` : ''}
-    ${Wd.templeDoors(960, 980, .95, t, c)}<rect x="-900" y="980" width="3720" height="1100" fill="#2a140c"/>
+shot(1, 16.4, 22.5, (t, l) => { const c = prog(l, 17.0, 19.2, ease.inOut);
+  return cam(`${BG('#140806')}${Wd.templeDoors(960, 980, .95, t, c)}<rect x="-900" y="980" width="3720" height="1100" fill="#2a140c"/>
     ${A.nilavilakku(560, 1040, .8, noise(t, 2) * 3)}${A.nilavilakku(1360, 1040, .8, noise(t, 5) * 3)}
-    ${gold3D(960, 170, 110, l > 20.5 ? `DIN ${days}` : '15 DIN', prog(l, 17.6, 18.2))}`, { s: lerp(.95, 1.02, prog(l, 16.4, 30.4)), fy: 560 }); });
+    ${l > 19.4 ? `<g opacity="${prog(l, 19.5, 20.3)}"><g transform="translate(1180,1010)"><ellipse rx="110" ry="24" fill="url(#gold)" stroke="#7a4a10" stroke-width="2"/><ellipse rx="90" ry="16" fill="#3a2010" opacity=".6"/></g>${Wd.crowd(12, 1180, -300, 2300, .9, t, { hands: .05, dim: .5 })}</g>` : ''}
+    ${gold3D(960, 170, 110, '15 DIN', prog(l, 17.6, 18.2))}`, { s: lerp(.95, 1.02, prog(l, 16.4, 22.5)), fy: 560 }); });
+shot(1, 22.5, 30.4, (t, l) => { const fan = Math.sin(t * 2.4);
+  return cam(`${X.anasaraRoom(t, { id: 'c1an' })}${daita(470, 330, .55, 'c1s1')}${daita(1450, 330, .55, 'c1s2', -1)}
+    <g transform="translate(1440,560) rotate(${fan * 14})"><path d="M0 0 L 0 -60" stroke="#6a4a20" stroke-width="5"/><path d="M0 -60 C -60 -80 -60 -170 0 -180 C 60 -170 60 -80 0 -60Z" fill="#d8b060" stroke="#6a4a20" stroke-width="2.5"/></g>
+    ${Wd.kadhaBowl(960, 960, .55, t)}`, { s: lerp(1.0, 1.12, prog(l, 22.5, 30.4)), fy: lerp(560, 640, prog(l, 22.5, 30.4)) }); }, { title: [22.8, 30.2, 'ANASARA'] });
 shot(1, 30.4, 40.2, (t, l) => { const stop = prog(l, 35.5, 37.5, ease.out); return cam(`${BG('url(#skyDawnP)')}<circle cx="960" cy="240" r="260" fill="url(#sunDisc)"/>${Wd.rays(960, 240, 24, t, .1)}
   ${Wd.ratha(960, 980, .55, t, { deity: true, roll: l * 40 * (1 - stop) + stop * 140 })}<rect x="-900" y="980" width="3720" height="1100" fill="url(#road)"/>${petalsRoad(11, 990, 1500, 80)}
   ${Wd.crowd(27, 1040, -400, 2400, .6, t, { hands: .8 })}${Wd.crowd(28, 1110, -400, 2400, .95, t, { hands: .8 })}`, { s: lerp(.62, .7, prog(l, 30.4, 40.2)), fy: lerp(200, 520, prog(l, 30.4, 35, ease.inOut)), px: l > 37.4 && l < 38.2 ? noise(t * 30) * 4 : 0 }); });
@@ -147,9 +151,9 @@ shot(4, 16.0, 26.6, (t, l) => cam(`${BG('#1a0a08')}<rect x="-900" y="-900" width
   ${X.anasaraPati(960, 500, .9)}<rect x="-900" y="860" width="3720" height="1200" fill="#3a2418"/>${A.nilavilakku(300, 980, .8, noise(t, 1) * 3)}${A.nilavilakku(1620, 980, .8, noise(t, 4) * 3)}
   ${[0, 1, 2, 3, 4].map(i => `<g transform="translate(${560 + i * 200},1010)"><ellipse rx="70" ry="90" fill="${['#f2b62a', '#c8241e', '#fff3d6', '#13784a', '#e07818'][i]}"/><circle cy="-110" r="34" fill="#6a3e24"/><path d="M-40 -30 L -6 -80 M40 -30 L 6 -80" stroke="#6a3e24" stroke-width="12" stroke-linecap="round"/></g>`).join('')}`,
   { s: lerp(.92, 1.02, prog(l, 16, 26.6)), fy: 560 }), { title: [19.6, 26.4, 'ANASARA PATI'] });
-shot(4, 26.6, 32.3, (t, l) => cam(`${X.anasaraRoom(t, { id: 'r2' })}${J.sevak(470, 360, .52, { pour: .1, id: 'dt1' })}${J.sevak(1460, 360, .52, { pour: .1, id: 'dt2' })}`, { s: .95, fy: 560 }), { title: [27.0, 32.0, 'DAITAPATI SEVAK'] });
+shot(4, 26.6, 32.3, (t, l) => cam(`${X.anasaraRoom(t, { id: 'r2' })}${daita(470, 330, .55, 'dt1')}${daita(1460, 330, .55, 'dt2', -1)}`, { s: .95, fy: 560 }), { title: [27.0, 32.0, 'DAITAPATI SEVAK'] });
 shot(4, 32.3, 42.0, (t, l) => cam(`${X.saberCave(t, { id: 'c' })}<rect x="-900" y="-900" width="3720" height="2880" fill="#3a2a10" opacity=".18"/>`, { s: lerp(1.0, 1.1, prog(l, 32.3, 42)), fx: lerp(860, 960, prog(l, 32.3, 42)), fy: 600 }), { title: [34.4, 41.8, 'VISHWAVASU'] });
-shot(4, 42.0, 49.7, (t, l) => cam(`${X.anasaraRoom(t, { id: 'r3' })}${Wd.kadhaBowl(960, 960, .55, t)}${J.sevak(560, 380, .5, { pour: .1, id: 'dt3' })}`, { s: lerp(1.0, 1.15, prog(l, 42, 49.7)), fy: lerp(560, 700, prog(l, 42, 49.7)) }), { title: [48.4, 49.6, 'KAADHA'] });
+shot(4, 42.0, 49.7, (t, l) => cam(`${X.anasaraRoom(t, { id: 'r3' })}${Wd.kadhaBowl(960, 960, .55, t)}${daita(560, 340, .52, 'dt3')}`, { s: lerp(1.0, 1.15, prog(l, 42, 49.7)), fy: lerp(560, 700, prog(l, 42, 49.7)) }), { title: [48.4, 49.6, 'KAADHA'] });
 shot(4, 49.7, 58.8, (t, l) => cam(`${BG('#1a0a08')}<ellipse cx="960" cy="560" rx="700" ry="500" fill="url(#warmPool)" opacity=".5"/>
   <g transform="translate(700,700)">${[...Array(10)].map((_, i) => `<path transform="rotate(${-60 + i * 12})" d="M0 0 L 0 -${120 + (i % 3) * 40}" stroke="#7a5a2a" stroke-width="${8 - (i % 3) * 2}"/>`).join('')}<ellipse rx="120" ry="30" fill="#5a3a1a"/></g>
   <g transform="translate(1220,720)"><path d="M-70 0 C -100 -80 -60 -160 0 -160 C 60 -160 100 -80 70 0Z" fill="url(#potGold)" stroke="#6a3a0a" stroke-width="3"/><ellipse cy="-156" rx="40" ry="10" fill="#c8891f"/><path d="M-60 -60 Q 0 -40 60 -60" stroke="#bd201b" stroke-width="5" fill="none"/></g>
@@ -265,7 +269,8 @@ shot(9, 16.2, 23.95 + TAIL, (t, l) => { const stop = prog(l, 16.4, 18.5, ease.ou
 const CAPS_REL = [
   [1, 0, 9.3, 'Har saal Jyeshtha Purnima ko Puri mein Bhagwan Jagannath ko ★108 ghadon★ ke jal se snaan karaya jaata hai.'],
   [1, 9.4, 12.9, 'Aur phir ek ajeeb baat hoti hai.'], [1, 13.0, 16.3, 'Kehte hain, Bhagwan ko ★bukhaar★ ho jaata hai.'],
-  [1, 16.4, 20.2, 'Mandir ke darwaaze ★pandrah din★ ke liye band ho jaate hain.'],
+  [1, 16.4, 19.3, 'Mandir ke darwaaze ★pandrah din★ ke liye band ho jaate hain.'], [1, 19.5, 22.4, 'Na darshan, na bhog.'],
+  [1, 22.6, 30.3, 'Andar Bhagwan ko ★kaadha★ pilaaya jaata hai, dawa lagaai jaati hai — jaise kisi ★bimaar bachche★ ki seva ho rahi ho.'],
   [1, 30.4, 40.0, 'Aur jab woh theek hokar Rath Yatra par nikalte hain… hazaaron logon ke kheenchne ke baawajood unka ★rath★ ek jagah ruk jaata hai.'],
   [1, 40.2, 44.6, 'Ek mandir ke saamne nahi… ek ★mazaar★ ke saamne.'], [1, 44.8, 46.5, 'Bhagwan bimaar kyun padte hain?'],
   [1, 46.6, 50.8, 'Aur unka rath ek ★Musalmaan bhakt★ ke liye kyun rukta hai?'],
