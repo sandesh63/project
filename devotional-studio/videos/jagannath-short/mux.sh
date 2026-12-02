@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 FR="$1"; OUT="${2:-videos/jagannath-short/jagannath_short_v1.mp4}"; TMP="$(mktemp -d)"
 ffmpeg -v error -y -framerate 30 -i "$FR/f%05d.jpg" -i videos/jagannath-short/voice.mp3 \
-  -filter_complex "[1:a]apad,atrim=0=66.6,aformat=sample_rates=48000:channel_layouts=stereo[a]" -map 0:v -map "[a]" \
+  -filter_complex "[1:a]apad,atrim=end=66.6,aformat=sample_rates=48000:channel_layouts=stereo[a]" -map 0:v -map "[a]" \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -c:a pcm_s16le -t 66.6 "$TMP/main.mkv"
 ffmpeg -v error -y -i brand/divine_stories_studio_logo_9x16.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo \
   -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -c:a pcm_s16le -t 3 "$TMP/logo.mkv"
