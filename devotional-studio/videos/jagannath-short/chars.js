@@ -364,4 +364,4 @@ function sevak(x, y, s = 1, o = {}) {
   </g>`;
 }
 
-module.exports = { defs, deity, madhav, madhavHead, madhavLying, boy, boyHead, sevak, garland, tulasiString, marigoldBall };
+module.exports = { defs, deity, madhav, madhavHead, madhavLying, boy, boyHead, sevak, garland, tulasiString, marigoldBall, TORSO, legs, kanthi, anjali, MADHAV_FACE, A, INK };
