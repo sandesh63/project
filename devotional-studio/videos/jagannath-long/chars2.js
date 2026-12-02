@@ -194,9 +194,16 @@ const woodDef = `<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop off
 const GUNDICHA_FACE = { W: 48, chin: 128, cheek: 1.0, jaw: .58, noseY: 92, mouthY: 106, irisCol: '#6a3a1a',
   eye: { ex: 21.5, ey: 66, ew: 28, eh: 12, tilt: 1, irisK: .86, flick: 3 }, lashes: true, crease: true, liner: 2.6,
   brow: { x0: 7, x1: 35, y: 49, arch: 4.5, t: 2.4 }, nose: 'soft', blush: .26, lips: { w: 9, up: 3.6, lo: 5.6, c1: '#b8404a', c2: '#d05a60' }, smile: true, hairVol: 4, hairSide: 3 };
-const MOTHER_FACE = { W: 47, chin: 130, cheek: .98, jaw: .56, noseY: 93, mouthY: 108, irisCol: '#5a3418',
-  eye: { ex: 21, ey: 67, ew: 26, eh: 10.5, tilt: .5, irisK: .88, flick: 1.5 }, lashes: false, crease: true, liner: 2.2,
-  brow: { x0: 7, x1: 34, y: 50, arch: 3, t: 2.4 }, nose: 'soft', blush: .14, lips: { w: 8.5, up: 3.2, lo: 5, c1: '#a04848', c2: '#b85c5c' }, smile: true, hairVol: 2, hairSide: 2 };
+// Salbeg's mother: an older, rounder, kind face — small heavy-lidded eyes, fuller cheeks, defined nose, smile lines, greying hair
+const MOTHER_FACE = { W: 51, chin: 124, cheek: 1.07, jaw: .7, noseY: 92, mouthY: 106, irisCol: '#4a2a14',
+  eye: { ex: 22.5, ey: 68, ew: 23, eh: 8.6, tilt: -.5, irisK: .92, flick: 0 }, lashes: false, crease: true, liner: 1.9, lowerLine: 1.4,
+  brow: { x0: 9, x1: 34, y: 54, arch: 2, t: 1.8 }, nose: 'defined', blush: .08, cheekbone: true, lips: { w: 7.5, up: 2.6, lo: 4.2, c1: '#8a4a44', c2: '#a05a54' }, smile: true, hairVol: 1, hairSide: 1 };
+const wrinkles = (sh) => `${[-1, 1].map(sx => `<g transform="scale(${sx},1)" stroke="${sh}" fill="none" stroke-linecap="round">
+    <path d="M37 64 l 7 -3 M37 69 l 8 0 M37 74 l 7 3" stroke-width="1.1" opacity=".5"/>
+    <path d="M14 78 q 9 4 17 0" stroke-width="1" opacity=".45"/>
+    <path d="M14 96 C 18 104 18 110 14 116" stroke-width="1.6" opacity=".55"/></g>`).join('')}
+  ${[0, 1, 2].map(i => `<path d="M-20 ${36 - i * 6} Q 0 ${33 - i * 6} 20 ${36 - i * 6}" stroke="${sh}" stroke-width="1.1" fill="none" opacity=".5"/>`).join('')}
+  <path d="M-6 122 q 6 3 12 0" stroke="${sh}" stroke-width="1.2" fill="none" opacity=".5"/>`;
 function queenHead(o = {}) {
   const p = { ...GUNDICHA_FACE, id: 'gq' + (o.id || '') + (o.eyes || '') + (o.mouth || ''), skin: 'url(#gFace)', shade: '#bc845a', eyes: o.eyes || 'open', mouth: o.mouth, tears: o.tears, sad: o.sad, smile: o.mouth ? o.mouth === 'smile' : true };
   return `<g>${F.tulasiHair(p, 'back')}<ellipse cx="0" cy="40" rx="${p.W + 16}" ry="30" fill="#16100c"/>${F.faceP(p)}${F.tulasiHair(p, 'front')}
@@ -205,11 +212,12 @@ function queenHead(o = {}) {
     ${[-1, 1].map(sx => `<g transform="translate(${sx * (p.W + 3)},84) scale(.8)"><circle r="5" fill="url(#gold)" stroke="#8a5a12" stroke-width=".8"/><path d="M-12 28 C -12 15 -6 10 0 10 C 6 10 12 15 12 28Z" fill="url(#gold)" stroke="#8a5a12" stroke-width="1"/>${[-10, -5, 0, 5, 10].map(x => `<circle cx="${x}" cy="31" r="1.8" fill="#fff6e6"/>`).join('')}</g>`).join('')}</g>`;
 }
 function motherHead(o = {}) {
-  const p = { ...MOTHER_FACE, id: 'mh' + (o.id || '') + (o.eyes || '') + (o.mouth || ''), skin: 'url(#mFace)', shade: '#a0704a', eyes: o.eyes || 'lowered', mouth: o.mouth, tears: o.tears, sad: o.sad, smile: o.mouth ? o.mouth === 'smile' : true };
+  const p = { ...MOTHER_FACE, id: 'mh' + (o.id || '') + (o.eyes || '') + (o.mouth || ''), skin: 'url(#mFace)', shade: '#a0704a', eyes: o.eyes || 'lowered', mouth: o.mouth, tears: o.tears, sad: o.sad, smile: o.mouth ? o.mouth === 'smile' : true, overlay: wrinkles('#8a5a38') };
   // the pallu draped over her head
   return `<g><path d="M0 -14 C -62 -14 -74 30 -72 80 C -71 110 -76 136 -92 160 C -70 168 -46 160 -30 148 L 30 148 C 46 160 70 168 92 160 C 76 136 71 110 72 80 C 74 30 62 -14 0 -14Z" fill="url(#mSaree)" stroke="${INK}" stroke-width="2"/>
     <path d="M-92 160 C -70 168 -46 160 -30 148 M92 160 C 70 168 46 160 30 148" stroke="#bd201b" stroke-width="5" fill="none"/>
     ${F.tulasiHair(p, 'back')}${F.faceP(p)}${F.tulasiHair(p, 'front')}
+    ${[-1, 1].map(sx => `<path transform="scale(${sx},1)" d="M3 -8 C ${p.W * .5} -6 ${p.W * .85} 8 ${p.W + 2} 34" stroke="#c8c4bc" stroke-width="2.4" fill="none" opacity=".85"/><path transform="scale(${sx},1)" d="M6 -6 C ${p.W * .45} 0 ${p.W * .75} 14 ${p.W - 2} 40" stroke="#a8a49c" stroke-width="1.6" fill="none" opacity=".7"/>`).join('')}
     <path d="M-60 40 C -56 4 -30 -6 0 -6 C 30 -6 56 4 60 40 C 50 16 28 6 0 6 C -28 6 -50 16 -60 40Z" fill="url(#mSaree)" stroke="${INK}" stroke-width="1.8"/>
     <path d="M-60 40 C -56 4 -30 -6 0 -6 C 30 -6 56 4 60 40" stroke="#bd201b" stroke-width="6" fill="none"/>
     ${[-14, 14].map(x => `<path d="M${x - 8} 30 q 8 -3 16 0" stroke="#a0704a" stroke-width="1" fill="none" opacity=".5"/>`).join('')}</g>`;
