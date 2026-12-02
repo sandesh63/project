@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{ "imports": { "three": "/engine3d/vendor/three.module.js", "three/addons/": "/engine3d/vendor/jsm/" } }</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+let ctx, state, mod;
+window.boot = async (scene, w, h) => {
+  mod = await import(`/engine3d/${scene}`);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(w, h);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+  ctx = { THREE, renderer, w, h };
+  state = await mod.setup(ctx);
+  return true;
+};
+window.draw = (t) => { mod.frame(ctx, state, t); return ctx.renderer.domElement.toDataURL('image/jpeg', .92); };
+</script>
+</body></html>
