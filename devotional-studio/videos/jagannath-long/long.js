@@ -56,7 +56,7 @@ const guardM = (x, y, s, id, sx = 1) => `<g transform="translate(${x},0) scale($
 const VAIDYA = { ...K.P.carpenter, id: 'vdy', hair: 'shikha', hairCol: '#e8e2d4', top: 'shawl', topCol: 'url(#cotton)', topBorder: '#bd201b', lowerCol: 'url(#cotton)', lowerBorder: '#bd201b', stoop: 0 };
 // the Snana pour on the 16:9 platform: sevaks on a stone dais behind, water arcs onto each crown
 function snanaPour16(t, o = {}) {
-  const DAIS = 560, k = .36, xs = [610, 860, 1110, 1330], trio = [[610, 360, 'balabhadra'], [860, 420, 'subhadra'], [1110, 360, 'jagannath'], [1330, 400, 'sudarshan']];
+  const DAIS = 560, k = .36, xs = [610, 860, 1110, 1330], trio = [[610, 360, 'balabhadra'], [860, 420, 'subhadra'], [1110, 360, 'jagannath'], [1330, 410, 'sudarshan']];
   let s = `<path d="M480 ${DAIS} L 1460 ${DAIS} L 1480 ${DAIS + 26} L 460 ${DAIS + 26}Z" fill="url(#stoneW)" stroke="#2a1a10" stroke-width="3"/><rect x="480" y="${DAIS + 26}" width="980" height="240" fill="url(#stoneWarm)" stroke="#2a1a10" stroke-width="3"/>`;
   const arcs = [];
   [740, 990, 1240, 1450].forEach((sx, i) => { const pour = .72 + Math.sin(t * 2 + i) * .06, y = DAIS - 934 * k + 10;
@@ -114,7 +114,7 @@ shot(3, 0, 4.6, (t, l) => cam(`${BG('url(#skyNight)')}${Wd.stars(3)}<circle cx="
 shot(3, 4.6, 14.1, (t, l) => { const xs = [400, 760, 1120, 1480].map(x => x + (l - 4.6) * 18);
   return cam(`${BG('url(#skyDawnP)')}<circle cx="960" cy="200" r="220" fill="url(#sunDisc)"/>${Wd.shriMandir(960, 760, .5, t)}<rect x="-900" y="760" width="3720" height="1300" fill="url(#road)"/>
     ${Wd.crowd(31, 800, -400, 2400, .35, t, { hands: .7 })}
-    ${xs.map((x, i) => { const sw = Math.sin(t * 2.4 + i) * 6; const d = i === 3 ? X.sudarshan(x, 520, .3) : J.deity(x, i === 1 ? 470 : 420, .36, { kind: ['balabhadra', 'subhadra', 'jagannath'][i], id: 'ph' + i, fan: false, glow: .3 });
+    ${xs.map((x, i) => { const sw = Math.sin(t * 2.4 + i) * 6; const d = i === 3 ? X.sudarshan(x, 456, .36) : J.deity(x, i === 1 ? 470 : 420, .36, { kind: ['balabhadra', 'subhadra', 'jagannath'][i], id: 'ph' + i, fan: false, glow: .3 });
       return `<g transform="rotate(${sw} ${x} 900)">${d}</g>${[-1, 1].map(sx => J.sevak(x + sx * 150, 520, .34, { pour: 0, id: 'pc' + i + sx }).replace(/<g transform="translate\([^)]*\) rotate\([^)]*\)">\s*<path d="M-50 -30[\s\S]*?<\/g>/, '')).join('')}`; }).join('')}
     ${Wd.crowd(32, 1060, -400, 2400, .9, t, { hands: .9 })}`, { s: .9, fy: 560 }); }, { title: [5.5, 13.8, 'PAHANDI'] });
 shot(3, 14.1, 23.1, (t, l) => cam(`${BG('url(#skyNight)')}${Wd.stars(4, 100, 400)}<rect x="-900" y="600" width="3720" height="1400" fill="#2a1a12"/>

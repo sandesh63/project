@@ -23,11 +23,19 @@ const defs = `<defs>
 </defs>`;
 
 // ------------------------------------------------------------ deities: Sudarshan, the elephant headdress (Gajanana Besha), the trio
+// Sudarshan at Puri: a plain wooden pillar (neem), red, about the height of the male deities, clothed and garlanded —
+// no face and no wheel. Origin = top of the pillar; height 900 units at s = 1 (same scale as J.deity, base level with theirs).
 function sudarshan(x, y, s, o = {}) {
+  const H = 900;
   return `<g transform="translate(${x},${y}) scale(${s})">
-    <rect x="-40" y="0" width="80" height="900" rx="30" fill="url(#sudarshanG)" stroke="${INK}" stroke-width="4"/>
-    ${[...Array(9)].map((_, i) => `<g transform="translate(0,${80 + i * 92})"><circle r="26" fill="none" stroke="#f2c14e" stroke-width="5"/>${[...Array(8)].map((_, k) => `<path transform="rotate(${k * 22.5})" d="M0 -22 L 0 22" stroke="#f2c14e" stroke-width="2.4"/>`).join('')}</g>`).join('')}
-    <path d="M-48 0 Q 0 -60 48 0Z" fill="url(#gold)" stroke="#7a4a10" stroke-width="3"/>${J.garland(-40, 120, 40, 120, 160, 12, 5)}</g>`;
+    <path d="M-72 50 C -72 8 -40 -14 0 -14 C 40 -14 72 8 72 50 L 72 ${H} L -72 ${H}Z" fill="url(#sudarshanG)" stroke="${INK}" stroke-width="4"/>
+    <!-- red cloth wrapped around the pillar: diagonal folds, tied with gold bands -->
+    ${[...Array(14)].map((_, i) => `<path d="M-72 ${80 + i * 60} L 72 ${36 + i * 60}" stroke="#5a0808" stroke-width="3" opacity=".45"/>`).join('')}
+    <path d="M-34 0 C -38 300 -36 600 -40 ${H}" stroke="#ff7a6a" stroke-width="10" opacity=".25" fill="none"/>
+    ${[120, 470, 820].map(yy => `<rect x="-78" y="${yy}" width="156" height="22" rx="6" fill="url(#gold)" stroke="#7a4a10" stroke-width="2"/>`).join('')}
+    <path d="M-72 ${H - 50} L 72 ${H - 50}" stroke="#f2c14e" stroke-width="8"/>
+    <path d="M-46 -10 C -46 -54 46 -54 46 -10Z" fill="url(#gold)" stroke="#7a4a10" stroke-width="2.4"/><circle cx="0" cy="-56" r="11" fill="url(#gold)" stroke="#7a4a10" stroke-width="1.6"/>
+    ${J.garland(-70, 60, 70, 60, 260, 14, 5)}${J.tulasiString(-62, 70, 62, 70, 190, 1.1)}${J.garland(-60, 80, 60, 80, 140, 12, 9, ['#fff3d6', '#fff3d6', '#f39a1e'])}</g>`;
 }
 // elephant headdress over a deity drawn with J.deity(x, y, s): ears, gold-capped forehead, trunk falling over the face
 function gajaMask(x, y, s, kind = 'jagannath') {
@@ -46,7 +54,7 @@ function gajaMask(x, y, s, kind = 'jagannath') {
 function quartet(t, o = {}) {
   const sc = o.s ?? .42, y0 = o.y ?? 360, xs = o.xs ?? [610, 860, 1110, 1330];
   const kinds = ['balabhadra', 'subhadra', 'jagannath'];
-  let out = sudarshan(xs[3], y0 + 40, sc * .62);
+  let out = sudarshan(xs[3], y0 + 100 * sc, sc);
   out += kinds.map((kd, i) => J.deity(xs[i], y0 + (kd === 'subhadra' ? 60 : 0), sc, { kind: kd, id: (o.id || 'q') + i, fan: false, glow: .3, eyes: o.eyes, sweat: o.sweat })).join('');
   if (o.gaja) out += kinds.map((kd, i) => gajaMask(xs[i], y0 + (kd === 'subhadra' ? 60 : 0) + 60 * sc, sc, kd)).join('');
   return out;
