@@ -1,6 +1,8 @@
 // Jagannath story — characters, drawn in the Divine Stories Studio style (ink #2a1a10 outlines, 3-stop gradients,
 // gold on every ornament, warm rim light). Origin of every character = top of the head/crown, x = 0 centre line.
-const A = require('../../engine/art.js');
+const A0 = require('../../engine/art.js');
+// brown-skinned limbs: drop the blue bicep highlight that art.js draws for Vishnu's blue skin
+const A = { ...A0, arm: (...a) => A0.arm(...a).replace(/<path[^>]*#9cc0ff[^>]*\/>/g, '') };
 const F = require('../../engine/faces.js');
 const INK = '#2a1a10';
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -258,48 +260,80 @@ function boyHead(o = {}) {
       <ellipse cx="0" cy="-74" rx="10" ry="14" fill="#2a6ab8"/><ellipse cx="0" cy="-74" rx="6" ry="9" fill="#d8a020"/><ellipse cx="0" cy="-74" rx="3" ry="5" fill="#0a1a4a"/></g>
     <path d="M-3 30 L 0 46 L 3 30Z" fill="#fff7e8"/><circle cx="0" cy="34" r="2.4" fill="#d1261c"/>`;
 }
-// o.pose: 'stand' | 'bowl' (holds a bowl, right hand feeds toward -x) | 'wash' (o.phase 0..1: cloth raised → struck)
-//         | 'fan'; o.divine 0..1 glow
+// ---- the boy's hands (child-sized, same construction as Tulasi's verified relaxed hand: palm, 4 fingers, thumb in front)
+const bFinger = (fx, y0, len, w, SK, SH) => `<path d="M${fx - w / 2} ${y0} C ${fx - w / 2 - .5} ${y0 + len * .5} ${fx - w / 2} ${y0 + len * .8} ${fx - w / 2 + .5} ${y0 + len - w / 2} A ${w / 2} ${w / 2} 0 0 0 ${fx + w / 2 + .5} ${y0 + len - w / 2} C ${fx + w / 2 + .5} ${y0 + len * .8} ${fx + w / 2 + .3} ${y0 + len * .5} ${fx + w / 2} ${y0}Z" fill="${SK}" stroke="${INK}" stroke-width="1.5"/>
+  <path d="M${fx - w / 2 + 1} ${y0 + len * .45} L ${fx + w / 2 - 1} ${y0 + len * .45}" stroke="${SH}" stroke-width=".9" opacity=".8"/>`;
+const bangle = `<path d="M-10 -2 Q 0 3 10 -2" stroke="url(#gold)" stroke-width="4" fill="none"/><path d="M-10 -7 Q 0 -2 10 -7" stroke="#b8201a" stroke-width="2.4" fill="none"/>`;
+// relaxed hanging hand, side view; origin = wrist, hand hangs down (+y)
+const bRelaxed = (x, y, sx, rot, SK, SH) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sx * .78},.78)">
+  ${[[9, 24, 5.4], [3.8, 29, 5.8], [-1.4, 30, 6], [-6.6, 27, 5.8]].map(([fx, len, w]) => bFinger(fx, 30, len, w, SK, SH)).join('')}
+  <path d="M-11 -2 C -13 10 -13 22 -10 33 C -4 37 5 37 12 33 C 13 22 13 10 11 -2Z" fill="${SK}" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M-10.5 5 C -13 9 -16 18 -15.5 28 C -15.3 33 -14.6 36 -13.6 38 A 4.2 4.2 0 0 0 -5.6 38.6 C -7.4 32 -7.8 23 -6.4 16 C -7.4 10 -8.8 7 -10.5 5Z" fill="${SK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>${bangle}</g>`;
+// fist gripping a vertical handle (fan stick): knuckles toward the viewer, thumb wrapped over; origin = wrist, fist above (−y)
+const bFist = (x, y, sx, rot, SK, SH) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sx * .8},.8)">
+  <path d="M-13 0 C -15 -12 -15 -26 -12 -36 C -4 -40 6 -40 13 -36 C 15 -26 15 -12 13 0Z" fill="${SK}" stroke="${INK}" stroke-width="1.8"/>
+  ${[-9, -3, 3, 9].map((fx, i) => `<path d="M${fx - 3.4} ${-34 + i * 1.2} C ${fx - 4} ${-44 + i} ${fx + 4} ${-44 + i} ${fx + 3.4} ${-34 + i * 1.2}" fill="${SK}" stroke="${INK}" stroke-width="1.4"/>`).join('')}
+  <path d="M12 -12 C 20 -16 22 -28 16 -34 C 12 -37 6 -34 6 -30 C 10 -27 12 -20 8 -16Z" fill="${SK}" stroke="${INK}" stroke-width="1.5"/>
+  <path d="M-10 -24 Q 0 -20 10 -24" stroke="${SH}" stroke-width="1" fill="none" opacity=".7"/>${bangle}</g>`;
+// palm turned up under a bowl, fingers curling up its side; origin = wrist
+const bCup = (x, y, sx, SK, SH) => `<g transform="translate(${x},${y}) scale(${sx * .8},.8)">
+  <path d="M0 -10 C -10 -2 -22 4 -40 6 C -46 6 -48 14 -42 18 C -26 22 -10 18 2 10Z" fill="${SK}" stroke="${INK}" stroke-width="1.7"/>
+  ${[-36, -29, -22, -15].map((fx, i) => `<path d="M${fx - 3} ${6 - i * .6} C ${fx - 5} ${-4 - i} ${fx - 1} ${-10 - i} ${fx + 3} ${-6 - i}" stroke="${INK}" stroke-width="5.6" stroke-linecap="round" fill="none"/><path d="M${fx - 3} ${6 - i * .6} C ${fx - 5} ${-4 - i} ${fx - 1} ${-10 - i} ${fx + 3} ${-6 - i}" stroke="${SK}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`).join('')}
+  <g transform="rotate(90)">${bangle}</g></g>`;
+// fingers pinched together holding a morsel, pointing up; origin = wrist
+const bPinch = (x, y, sx, rot, SK, SH) => `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sx * .8},.8)">
+  <path d="M-11 0 C -13 -10 -13 -22 -10 -32 C -4 -36 5 -36 12 -32 C 13 -22 13 -10 11 0Z" fill="${SK}" stroke="${INK}" stroke-width="1.8"/>
+  ${[[-6, 20, 5.4], [-1, 24, 5.6], [4, 22, 5.4]].map(([fx, len, w]) => `<g transform="translate(0,-30) scale(1,-1)">${bFinger(fx, 0, len, w, SK, SH)}</g>`).join('')}
+  <path d="M11 -12 C 18 -20 18 -36 10 -48 C 6 -50 3 -46 5 -42 C 9 -34 8 -24 4 -18Z" fill="${SK}" stroke="${INK}" stroke-width="1.5"/>
+  <circle cx="2" cy="-60" r="9" fill="#fff8e0" stroke="#c8b070" stroke-width="1.2"/><circle cx="-1" cy="-63" r="2.5" fill="#fff"/>${bangle}</g>`;
+
+// o.pose: 'stand' | 'bowl' (holds a bowl, right hand lifts a morsel) | 'wash' (o.phase 0..1: cloth raised → struck)
+//         | 'fan' (o.phase drives the sway); o.divine 0..1 glow. Child proportions: ≈4.6 heads, round tummy, short legs.
 function boy(x, y, s = 1, o = {}) {
   const SK = 'url(#bySkinL)', SH = '#583a30', pose = o.pose || 'stand', ph = o.phase ?? 0;
-  const aw = [30, 28, 22, 22, 18];
+  const aw = [29, 28, 22, 21, 17];
+  const shR = [-38, 162], shL = [38, 162];
   let Jr, Jl;
-  if (pose === 'bowl') { Jr = { sh: [-50, 150], el: [-86, 220], wr: [-120, 180] }; Jl = { sh: [50, 150], el: [62, 240], wr: [20, 250] }; }
-  else if (pose === 'wash') { const up = 1 - ph, hy = lerp(-10, 300, ph); Jr = { sh: [-50, 150], el: [-30, 230 - up * 60], wr: [70, hy + 10] }; Jl = { sh: [50, 150], el: [110, 200 - up * 40], wr: [96, hy] }; }
-  else if (pose === 'fan') { Jr = { sh: [-50, 150], el: [-80, 230], wr: [-70, 300] }; Jl = { sh: [50, 150], el: [90, 150], wr: [110 + Math.sin(ph * 6.28) * 14, 70] }; }
-  else { Jr = { sh: [-50, 150], el: [-60, 240], wr: [-58, 320] }; Jl = { sh: [50, 150], el: [60, 240], wr: [58, 320] }; }
-  const hand = (wr, sx, rot = 0, sc = .38, palm = true) => `<g transform="translate(${wr[0]},${wr[1]}) rotate(${rot}) scale(${sx * sc},${sc})">${palm ? A.openPalm(SK, SH, sx) : A.holdingHand(SK, SH, sx, false)}</g>`;
-  let hands = '', prop = '';
+  if (pose === 'bowl') { Jr = { sh: shR, el: [-70, 214], wr: [-64, 166] }; Jl = { sh: shL, el: [60, 226], wr: [30, 262] }; }
+  else if (pose === 'wash') { const up = 1 - ph, hy = lerp(40, 300, ph); Jr = { sh: shR, el: [-26, 232 - up * 50], wr: [62, hy + 10] }; Jl = { sh: shL, el: [86, 214 - up * 40], wr: [92, hy] }; }
+  else if (pose === 'fan') { const sw = Math.sin(ph * 6.28) * 10; Jr = { sh: shR, el: [-62, 222], wr: [-62, 288] }; Jl = { sh: shL, el: [84, 196], wr: [92 + sw, 128] }; }
+  else { Jr = { sh: shR, el: [-62, 222], wr: [-62, 288] }; Jl = { sh: shL, el: [62, 222], wr: [62, 288] }; }
+  const fore = (J) => A.arm(J.el, [(J.el[0] + J.wr[0]) / 2, (J.el[1] + J.wr[1]) / 2 + 3], J.wr, SK, SH, [20, 20, 19, 18, 15]);
+  let hands = '', prop = '', front = '';
   if (pose === 'bowl') {
-    prop = `<g transform="translate(20,250)"><path d="M-46 -6 C -44 30 44 30 46 -6Z" fill="url(#potGold)" stroke="#6a3a0a" stroke-width="2"/><ellipse cx="0" cy="-6" rx="46" ry="10" fill="#f4e6b0" stroke="#6a3a0a" stroke-width="2"/>${[...Array(9)].map((_, i) => `<circle cx="${-30 + i * 7.5}" cy="${-8 + (i % 2) * 3}" r="3" fill="#fff8e0"/>`).join('')}</g>`;
-    hands = `${hand(Jl.wr, 1, 180, .36)}${hand(Jr.wr, -1, -40, .34, false)}<circle cx="${Jr.wr[0] - 4}" cy="${Jr.wr[1] - 20}" r="7" fill="#fff8e0" stroke="#c8b070" stroke-width="1"/>`;
+    prop = `<g transform="translate(6,262)"><path d="M-44 -6 C -42 26 42 26 44 -6Z" fill="url(#potGold)" stroke="#6a3a0a" stroke-width="2"/><ellipse cx="0" cy="-6" rx="44" ry="9" fill="#f4e6b0" stroke="#6a3a0a" stroke-width="2"/>${[...Array(9)].map((_, i) => `<circle cx="${-28 + i * 7}" cy="${-8 + (i % 2) * 3}" r="2.8" fill="#fff8e0"/>`).join('')}</g>`;
+    front = fore(Jl);
+    hands = `${bCup(40, 266, 1, SK, SH)}${bPinch(Jr.wr[0], Jr.wr[1] + 4, -1, 10, SK, SH)}`;
   } else if (pose === 'wash') {
-    const cx = 84, cy = Jl.wr[1];
-    prop = `<path d="M${cx - 26} ${cy} C ${cx - 40} ${cy + 60} ${cx - 30 + ph * 30} ${cy + 140} ${cx - 10 + ph * 60} ${cy + 200 - ph * 40} L ${cx + 50 + ph * 70} ${cy + 190 - ph * 50} C ${cx + 50} ${cy + 120} ${cx + 40} ${cy + 60} ${cx + 26} ${cy}Z" fill="url(#cotton)" stroke="#8a7a5a" stroke-width="2"/>
-      <path d="M${cx - 10 + ph * 60} ${cy + 194 - ph * 40} L ${cx + 50 + ph * 70} ${cy + 184 - ph * 50}" stroke="#e07818" stroke-width="5"/>`;
-    hands = `${hand(Jr.wr, -1, 0, .34, false)}${hand(Jl.wr, 1, 0, .34, false)}`;
+    const cx = 80, cy = Jl.wr[1] - 30;
+    prop = `<path d="M${cx - 24} ${cy} C ${cx - 36} ${cy + 60} ${cx - 28 + ph * 30} ${cy + 140} ${cx - 10 + ph * 60} ${cy + 196 - ph * 40} L ${cx + 48 + ph * 70} ${cy + 186 - ph * 50} C ${cx + 48} ${cy + 120} ${cx + 38} ${cy + 60} ${cx + 24} ${cy}Z" fill="url(#cotton)" stroke="#8a7a5a" stroke-width="2"/>
+      <path d="M${cx - 10 + ph * 60} ${cy + 190 - ph * 40} L ${cx + 48 + ph * 70} ${cy + 180 - ph * 50}" stroke="#e07818" stroke-width="5"/>`;
+    hands = `${bFist(Jr.wr[0], Jr.wr[1], -1, 160, SK, SH)}${bFist(Jl.wr[0], Jl.wr[1], 1, 170, SK, SH)}`;
   } else if (pose === 'fan') {
-    prop = `<g transform="translate(${Jl.wr[0]},${Jl.wr[1] - 20}) rotate(${Math.sin(ph * 6.28) * 18})"><path d="M0 0 L 0 -40" stroke="#6a4a20" stroke-width="5"/><path d="M0 -40 C -60 -60 -60 -150 0 -160 C 60 -150 60 -60 0 -40Z" fill="#d8b060" stroke="#6a4a20" stroke-width="2.5"/>${[...Array(5)].map((_, i) => `<path d="M0 -42 L ${-40 + i * 20} -150" stroke="#8a6a2a" stroke-width="1.4"/>`).join('')}</g>`;
-    hands = `${hand(Jr.wr, -1, 180, .36)}${hand(Jl.wr, 1, 0, .34, false)}`;
-  } else hands = `${hand(Jr.wr, -1, 180, .36)}${hand(Jl.wr, 1, 180, .36)}`;
-  const torso = 'M -15 112 L -17 136 C -32 140 -46 144 -54 150 C -64 158 -66 172 -64 186 C -62 198 -56 206 -52 212 C -50 240 -48 280 -48 330 L 48 330 C 48 280 50 240 52 212 C 56 206 62 198 64 186 C 66 172 64 158 54 150 C 46 144 32 140 17 136 L 15 112Z';
-  const legsB = [-1, 1].map(sx => A.arm([sx * 24, 420], [sx * 26, 510], [sx * 22, 596], SK, SH, [42, 40, 30, 30, 22])).join('') +
-    [-1, 1].map(sx => `<g transform="scale(${sx},1)"><path d="M-36 596 C -44 606 -42 618 -30 620 L -10 620 C -4 616 -6 606 -12 596Z" fill="${SK}" stroke="${INK}" stroke-width="2"/></g>`).join('');
-  return `<g transform="translate(${x},${y}) scale(${s})">
-    ${o.divine ? `<ellipse cx="0" cy="260" rx="${260 + o.divine * 80}" ry="${380 + o.divine * 80}" fill="url(#lampGlow)" opacity="${o.divine * .9}"/>` : ''}
+    prop = `<g transform="translate(${Jl.wr[0]},${Jl.wr[1] - 28}) rotate(${Math.sin(ph * 6.28) * 16})"><path d="M0 14 L 0 -40" stroke="#6a4a20" stroke-width="5" stroke-linecap="round"/><path d="M0 -40 C -58 -60 -58 -146 0 -156 C 58 -146 58 -60 0 -40Z" fill="#d8b060" stroke="#6a4a20" stroke-width="2.5"/>${[...Array(5)].map((_, i) => `<path d="M0 -42 L ${-38 + i * 19} -146" stroke="#8a6a2a" stroke-width="1.4"/>`).join('')}</g>`;
+    hands = `${bRelaxed(Jr.wr[0], Jr.wr[1], -1, 4, SK, SH)}${bFist(Jl.wr[0], Jl.wr[1], 1, -8, SK, SH)}`;
+  } else hands = `${bRelaxed(Jr.wr[0], Jr.wr[1], -1, 4, SK, SH)}${bRelaxed(Jl.wr[0], Jl.wr[1], 1, -4, SK, SH)}`;
+  // soft child torso: narrow rounded shoulders, round tummy
+  const torso = 'M -12 114 L -13 134 C -26 137 -36 140 -43 146 C -52 154 -54 168 -52 182 C -49 200 -50 222 -51 246 C -52 270 -48 288 -45 302 L 45 302 C 48 288 52 270 51 246 C 50 222 49 200 52 182 C 54 168 52 154 43 146 C 36 140 26 137 13 134 L 12 114 Z';
+  const legsB = [-1, 1].map(sx => `<path d="M${sx * 6} 400 C ${sx * 4} 450 ${sx * 6} 500 ${sx * 10} 538 L ${sx * 30} 538 C ${sx * 35} 500 ${sx * 39} 450 ${sx * 38} 400Z" fill="${SK}" stroke="${INK}" stroke-width="2.2"/><path d="M${sx * 30} 470 C ${sx * 33} 495 ${sx * 32} 515 ${sx * 29} 532" stroke="${SH}" stroke-width="5" opacity=".35" fill="none"/><path d="M${sx * 14} 462 q ${sx * 8} 4 ${sx * 14} 0" stroke="${SH}" stroke-width="1.2" opacity=".6" fill="none"/>`).join('') +
+    [-1, 1].map(sx => `<g transform="scale(${sx},1)"><path d="M-34 536 C -44 544 -44 556 -32 558 L -10 558 C -2 556 -4 544 -10 536Z" fill="${SK}" stroke="${INK}" stroke-width="2"/>${[-30, -24, -18].map(tx => `<path d="M${tx} 552 l 0 5" stroke="${SH}" stroke-width="1" opacity=".6"/>`).join('')}</g>`).join('');
+  return `<g transform="translate(${x},${y}) scale(${s}) translate(0,62)">
+    ${o.divine ? `<ellipse cx="0" cy="230" rx="${240 + o.divine * 80}" ry="${340 + o.divine * 80}" fill="url(#lampGlow)" opacity="${o.divine * .9}"/>` : ''}
     ${legsB}
-    <path d="M-52 320 C -62 380 -66 440 -62 500 L -20 512 L 0 470 L 20 512 L 62 500 C 66 440 62 380 52 320Z" fill="url(#silkY)" stroke="#7a4a08" stroke-width="2"/>
-    <path d="M-62 494 L -20 506 L 0 466 L 20 506 L 62 494" stroke="#bd201b" stroke-width="5" fill="none"/>
-    ${[-30, -12, 12, 30].map(xx => `<path d="M${xx} 336 C ${xx * 1.05} 400 ${xx * 1.1} 450 ${xx * 1.2} 500" stroke="#b8780e" stroke-width="1.6" fill="none" opacity=".7"/>`).join('')}
+    <path d="M-50 290 C -60 340 -62 390 -58 438 L -18 448 L 0 414 L 18 448 L 58 438 C 62 390 60 340 50 290Z" fill="url(#silkY)" stroke="#7a4a08" stroke-width="2"/>
+    <path d="M-58 432 L -18 442 L 0 410 L 18 442 L 58 432" stroke="#bd201b" stroke-width="5" fill="none"/>
+    ${[-30, -12, 12, 30].map(xx => `<path d="M${xx} 306 C ${xx * 1.05} 360 ${xx * 1.1} 400 ${xx * 1.2} 436" stroke="#b8780e" stroke-width="1.6" fill="none" opacity=".7"/>`).join('')}
     ${pose === 'wash' ? '' : A.arm(Jr.sh, Jr.el, Jr.wr, SK, SH, aw) + A.arm(Jl.sh, Jl.el, Jl.wr, SK, SH, aw)}
     <path d="${torso}" fill="${SK}" stroke="${INK}" stroke-width="2.2"/>
-    <path d="M-26 196 Q -12 204 -4 200 M26 196 Q 12 204 4 200" stroke="${SH}" stroke-width="1.4" fill="none" opacity=".5"/>
-    <path d="M-50 314 Q 0 330 50 314 L 52 334 Q 0 350 -52 334Z" fill="url(#silkR)" stroke="#5a0a08" stroke-width="1.6"/>
-    <path d="M30 330 C 36 360 34 390 40 420 L 52 418 C 48 390 50 360 46 330Z" fill="url(#silkR)" stroke="#5a0a08" stroke-width="1.4"/>
-    ${kanthi(14, 124, 18)}
+    <path d="M-30 200 Q -16 208 -5 204 M30 200 Q 16 208 5 204" stroke="${SH}" stroke-width="1.3" fill="none" opacity=".45"/>
+    <path d="M-34 268 C -20 286 20 286 34 268" stroke="${SH}" stroke-width="1.4" fill="none" opacity=".35"/>
+    <path d="M0 262 q 3 4 0 7" stroke="${SH}" stroke-width="1.8" fill="none" opacity=".8"/>
+    <path d="M-49 286 Q 0 302 49 286 L 51 306 Q 0 322 -51 306Z" fill="url(#silkR)" stroke="#5a0a08" stroke-width="1.6"/>
+    <path d="M30 304 C 36 330 34 356 40 384 L 52 382 C 48 356 50 330 46 304Z" fill="url(#silkR)" stroke="#5a0a08" stroke-width="1.4"/>
+    ${kanthi(13, 124, 16)}
     ${boyHead(o)}
     ${pose === 'wash' ? A.arm(Jr.sh, Jr.el, Jr.wr, SK, SH, aw) + A.arm(Jl.sh, Jl.el, Jl.wr, SK, SH, aw) + prop : ''}
-    ${pose === 'wash' ? '' : prop}${hands}
+    ${pose === 'wash' ? '' : prop}${front}${hands}
   </g>`;
 }
 
