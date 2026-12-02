@@ -46,6 +46,32 @@ const fifteen = (cx, cy, R, t, litUntil, op = 1) => [...Array(15)].map((_, i) =>
   const lit = clamp((t - litUntil[0] - i * (litUntil[1] - litUntil[0]) / 15) / .12);
   return `${lit > 0 ? `<ellipse cx="${x}" cy="${y - 20}" rx="70" ry="70" fill="url(#warmPool)" opacity="${lit * .6 * op}"/>` : ''}${Wd.clayDiya(x - 22, y, .7, t, i, lit * op)}`; }).join('');
 
+// Snana Purnima: sevaks stand on a raised stone dais behind the deities and tilt golden pots; water arcs onto each crown
+const SK_K = .36, DAIS = 560;
+function snanaPour(t) {
+  const trio = [[700, 360, 'balabhadra', 'a'], [960, 420, 'subhadra', 'b'], [1220, 360, 'jagannath', 'c']];
+  const sev = [[850, 0], [1110, 1.1], [1370, 2.2]];
+  let o = `<path d="M560 ${DAIS} L 1420 ${DAIS} L 1440 ${DAIS + 26} L 540 ${DAIS + 26}Z" fill="url(#stoneW)" stroke="#2a1a10" stroke-width="3"/>
+    <rect x="560" y="${DAIS + 26}" width="860" height="240" fill="url(#stoneWarm)" stroke="#2a1a10" stroke-width="3"/>
+    ${[...Array(6)].map((_, i) => `<path d="M${560 + i * 172} ${DAIS + 26} V ${DAIS + 266}" stroke="#6a4a2a" stroke-width="2" opacity=".45"/>`).join('')}`;
+  const arcs = [];
+  sev.forEach(([sx, ph], i) => {
+    const pour = .72 + Math.sin(t * 2 + ph) * .06, y = DAIS - 934 * SK_K + 10;
+    o += J.sevak(sx, y, SK_K, { pour, id: 'p' + i });
+    const a = (-30 - pour * 60) * Math.PI / 180, cx = 5 + 10 * pour, cy = 5 - 5 * pour;
+    const mx = sx + (cx + 66 * Math.sin(a)) * SK_K, my = y + (cy - 66 * Math.cos(a)) * SK_K;
+    const [dx, dy, kind] = trio[i]; const tx = dx, ty = dy + (kind === 'subhadra' ? 100 : 80) * .42 + 40;
+    arcs.push([mx, my, tx, ty, ph]);
+  });
+  o += trio.map(([x, y, kind, id]) => J.deity(x, y, .42, { kind, id: 's4' + id, fan: false, glow: .3 })).join('');
+  // arcing streams, splash on the crown, sheets of water running down
+  o += arcs.map(([mx, my, tx, ty, ph]) => { const w = 9 + Math.sin(t * 9 + ph) * 1.5, c1x = mx + (tx - mx) * .55, c1y = my - 6;
+    return `<path d="M${mx} ${my} Q ${c1x} ${c1y} ${tx} ${ty}" stroke="#e8f6ff" stroke-width="${w}" fill="none" opacity=".9" stroke-linecap="round"/>
+      <path d="M${mx} ${my} Q ${c1x} ${c1y} ${tx} ${ty}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>
+      ${Wd.pourStream(tx, ty, ty + 200, t + ph, 26, .55)}`; }).join('');
+  return o;
+}
+
 // ------------------------------------------------------------ 28 shots
 const S = [
   // 1  0–1.45 HOOK "क्या आप जानते हैं": the Lord's face in the sanctum, lamps flare, push-in
@@ -70,13 +96,11 @@ const S = [
   { a: 4.95, b: 7.25, f: (t) => { const n = Math.min(108, Math.round(prog(t, 5.2, 6.1, ease.out) * 108));
     return cam(`${BG('url(#skyDay)')}${Wd.clouds(80, 9, '#fff', .8, t * 12)}
       ${Wd.snanaMandap(960, 820, 1, t)}
-      ${J.deity(700, 360, .42, { kind: 'balabhadra', id: 's4a', fan: false, glow: .3 })}${J.deity(960, 420, .42, { kind: 'subhadra', id: 's4b', fan: false, glow: .3 })}${J.deity(1220, 360, .42, { kind: 'jagannath', id: 's4c', fan: false, glow: .3 })}
-      ${Wd.pourStream(1205, 250, 560, t)}${Wd.pourStream(955, 300, 600, t + .3, 18)}${Wd.pourStream(695, 250, 560, t + .6)}
-      ${J.sevak(1300, 70, .36, { pour: .7 + Math.sin(t * 2) * .1, id: 'a' })}${J.sevak(1050, 120, .34, { pour: .8, id: 'b' })}${J.sevak(790, 70, .36, { pour: .75 + Math.sin(t * 2 + 1) * .1, id: 'c' })}
+      ${snanaPour(t)}
       ${[...Array(9)].map((_, i) => Wd.ghada(620 + i * 85, 800, .55)).join('')}
       ${Wd.crowd(5, 1000, -300, 2300, .55, t, { hands: .7 })}${Wd.crowd(6, 1110, -300, 2300, .85, t, { hands: .7 })}
-      ${gold3D(960, 250, 150, n, prog(t, 5.2, 5.5), 1 + .08 * prog(t, 6.0, 6.2, ease.out) * (1 - prog(t, 6.2, 6.6)))}
-      ${gold3D(960, 310, 46, 'GHADE JAL', prog(t, 5.9, 6.3))}`,
+      ${gold3D(960, 175, 140, n, prog(t, 5.2, 5.5), 1 + .08 * prog(t, 6.0, 6.2, ease.out) * (1 - prog(t, 6.2, 6.6)))}
+      ${gold3D(960, 228, 44, 'GHADE JAL', prog(t, 5.9, 6.3))}`,
       { s: .92, fy: lerp(420, 520, prog(t, 4.95, 7.25)) }); } },
   // 5  7.25–9.55 "के बाद उन्हें बुखार आ जाता है": dripping wet, the fever comes — lids drop, a shiver
   { a: 7.25, b: 9.55, f: (t) => { const f = prog(t, 8.2, 8.9);
