@@ -1,7 +1,7 @@
-// Render thumbnails to JPG (YouTube limit 2 MB). usage: node thumbnails/thumbs-render.js <outDir> [nameFilter]
+// Render thumbnails to JPG (YouTube limit 2 MB). usage: node thumbnails/thumbs-render.js <outDir> [nameFilter] [module.js]
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
-const T = require('./thumbs.js');
+const T = require(process.argv[4] ? path.resolve(process.argv[4]) : './thumbs.js');
 const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yatra+One&family=Cinzel+Decorative:wght@700;900&family=Kalam:wght@700&family=Baloo+2:wght@700;800&family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">`;
 (async () => {
   const out = process.argv[2], filt = process.argv[3] || '';
