@@ -295,7 +295,7 @@ function boy(x, y, s = 1, o = {}) {
   const shR = [-38, 162], shL = [38, 162];
   let Jr, Jl;
   if (pose === 'bowl') { Jr = { sh: shR, el: [-70, 214], wr: [-64, 166] }; Jl = { sh: shL, el: [60, 226], wr: [30, 262] }; }
-  else if (pose === 'wash') { const up = 1 - ph, hy = lerp(40, 300, ph); Jr = { sh: shR, el: [-26, 232 - up * 50], wr: [62, hy + 10] }; Jl = { sh: shL, el: [86, 214 - up * 40], wr: [92, hy] }; }
+  else if (pose === 'wash') { const hy = lerp(150, 300, ph), ey = lerp(214, 250, ph); Jr = { sh: shR, el: [-68, ey], wr: [-24, hy] }; Jl = { sh: shL, el: [68, ey], wr: [24, hy] }; }
   else if (pose === 'fan') { const sw = Math.sin(ph * 6.28) * 10; Jr = { sh: shR, el: [-62, 222], wr: [-62, 288] }; Jl = { sh: shL, el: [84, 196], wr: [92 + sw, 128] }; }
   else { Jr = { sh: shR, el: [-62, 222], wr: [-62, 288] }; Jl = { sh: shL, el: [62, 222], wr: [62, 288] }; }
   const fore = (J) => A.arm(J.el, [(J.el[0] + J.wr[0]) / 2, (J.el[1] + J.wr[1]) / 2 + 3], J.wr, SK, SH, [20, 20, 19, 18, 15]);
@@ -305,10 +305,11 @@ function boy(x, y, s = 1, o = {}) {
     front = fore(Jl);
     hands = `${bCup(40, 266, 1, SK, SH)}${bPinch(Jr.wr[0], Jr.wr[1] + 4, -1, 10, SK, SH)}`;
   } else if (pose === 'wash') {
-    const cx = 80, cy = Jl.wr[1] - 30;
-    prop = `<path d="M${cx - 24} ${cy} C ${cx - 36} ${cy + 60} ${cx - 28 + ph * 30} ${cy + 140} ${cx - 10 + ph * 60} ${cy + 196 - ph * 40} L ${cx + 48 + ph * 70} ${cy + 186 - ph * 50} C ${cx + 48} ${cy + 120} ${cx + 38} ${cy + 60} ${cx + 24} ${cy}Z" fill="url(#cotton)" stroke="#8a7a5a" stroke-width="2"/>
-      <path d="M${cx - 10 + ph * 60} ${cy + 190 - ph * 40} L ${cx + 48 + ph * 70} ${cy + 180 - ph * 50}" stroke="#e07818" stroke-width="5"/>`;
-    hands = `${bFist(Jr.wr[0], Jr.wr[1], -1, 160, SK, SH)}${bFist(Jl.wr[0], Jl.wr[1], 1, 170, SK, SH)}`;
+    const cy = Jl.wr[1] - 30, sw = ph * 30;
+    prop = `<path d="M-30 ${cy} C -40 ${cy + 60} ${-44 - sw} ${cy + 120} ${-40 - sw} ${cy + 180 - sw} L ${40 + sw} ${cy + 180 - sw} C ${44 + sw} ${cy + 120} 40 ${cy + 60} 30 ${cy}Z" fill="url(#cotton)" stroke="#8a7a5a" stroke-width="2"/>
+      ${[-14, 0, 14].map(x => `<path d="M${x} ${cy + 10} C ${x * 1.2} ${cy + 80} ${x * 1.6} ${cy + 130} ${x * 2} ${cy + 172 - sw}" stroke="#c8bc9c" stroke-width="1.6" fill="none"/>`).join('')}
+      <path d="M${-40 - sw} ${cy + 172 - sw} L ${40 + sw} ${cy + 172 - sw}" stroke="#e07818" stroke-width="5"/>`;
+    hands = `${bFist(Jr.wr[0], Jr.wr[1], -1, 0, SK, SH)}${bFist(Jl.wr[0], Jl.wr[1], 1, 0, SK, SH)}`;
   } else if (pose === 'fan') {
     prop = `<g transform="translate(${Jl.wr[0]},${Jl.wr[1] - 28}) rotate(${Math.sin(ph * 6.28) * 16})"><path d="M0 14 L 0 -40" stroke="#6a4a20" stroke-width="5" stroke-linecap="round"/><path d="M0 -40 C -58 -60 -58 -146 0 -156 C 58 -146 58 -60 0 -40Z" fill="#d8b060" stroke="#6a4a20" stroke-width="2.5"/>${[...Array(5)].map((_, i) => `<path d="M0 -42 L ${-38 + i * 19} -146" stroke="#8a6a2a" stroke-width="1.4"/>`).join('')}</g>`;
     hands = `${bRelaxed(Jr.wr[0], Jr.wr[1], -1, 4, SK, SH)}${bFist(Jl.wr[0], Jl.wr[1], 1, -8, SK, SH)}`;
@@ -332,7 +333,7 @@ function boy(x, y, s = 1, o = {}) {
     <path d="M30 304 C 36 330 34 356 40 384 L 52 382 C 48 356 50 330 46 304Z" fill="url(#silkR)" stroke="#5a0a08" stroke-width="1.4"/>
     ${kanthi(13, 124, 16)}
     ${boyHead(o)}
-    ${pose === 'wash' ? A.arm(Jr.sh, Jr.el, Jr.wr, SK, SH, aw) + A.arm(Jl.sh, Jl.el, Jl.wr, SK, SH, aw) + prop : ''}
+    ${pose === 'wash' ? prop + A.arm(Jr.sh, Jr.el, Jr.wr, SK, SH, aw) + A.arm(Jl.sh, Jl.el, Jl.wr, SK, SH, aw) : ''}
     ${pose === 'wash' ? '' : prop}${front}${hands}
   </g>`;
 }

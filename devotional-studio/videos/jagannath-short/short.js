@@ -140,7 +140,7 @@ const S = [
   // 15 29.45–31.15 "खाना खिलाता": he feeds him from a small bowl
   { a: 29.45, b: 31.15, f: (t) => cam(`${Wd.hutInterior(t, { night: 0 })}
       ${madhavBed(820, 260, 1.0, { id: 's15', eyes: 'lowered', mouth: speaking(t) ? 'open' : 'smile', lift: .25, tilt: 4 }, t)}
-      ${J.boy(1120, 470, .95, { pose: 'bowl', id: 's15b', eyes: blink(t, 'lowered', .2) })}`,
+      ${J.boy(1120, 377, 1.1, { pose: 'bowl', id: 's15b', eyes: blink(t, 'lowered', .2) })}`,
     { s: 1.15, fx: lerp(960, 1000, prog(t, 29.45, 31.15)), fy: 560 }) },
   // 16 31.15–33.45 "एक दिन माधवदास ने": Madhavdas looks up at the boy, curious
   { a: 31.15, b: 33.45, f: (t) => cam(`${Wd.hutInterior(t, { night: 0 })}${madhavBed(960, 160, 1.7, { id: 's16', eyes: t > 32.2 ? 'open' : 'lowered', look: 3, mouth: 'soft', tilt: -4 }, t)}`,
